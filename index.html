@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Rewards Center</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f0f0f0;
+            color: #333333;
+            box-sizing: border-box;
+        }
+
+        .container {
+            text-align: center;
+            background-color: #ffffff;
+            padding: 30px 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            max-width: 400px;
+            width: 85%;
+        }
+
+        h1 {
+            font-size: 22px;
+            margin-top: 0;
+            margin-bottom: 25px;
+            color: #111111;
+        }
+
+        .offer-text {
+            font-size: 16px;
+            margin: 15px 0 5px 0;
+            font-weight: bold;
+        }
+
+        .click-btn {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 14px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            width: 80%;
+            max-width: 250px;
+        }
+
+        .blue-btn {
+            background-color: #008CBA;
+        }
+
+        hr {
+            border: 0;
+            height: 1px;
+            background: #e0e0e0;
+            margin: 25px 0;
+        }
+
+        #recovery-screen {
+            display: none;
+        }
+
+        .recovery-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: #222222;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .input-line {
+            width: 90%;
+            max-width: 280px;
+            border: none;
+            border-bottom: 2px solid #333333;
+            padding: 10px 5px;
+            font-size: 16px;
+            text-align: center;
+            outline: none;
+            background: transparent;
+            margin-bottom: 25px;
+            color: #111111;
+        }
+
+        /* Hides default native up/down stepper arrows on numeric fields */
+        .input-line::-webkit-outer-spin-button,
+        .input-line::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        .input-line {
+            -moz-appearance: textfield;
+        }
+
+        .enter-btn {
+            background-color: #24b04b;
+            color: white;
+            border: none;
+            padding: 12px 40px;
+            font-size: 15px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+
+        #loading-screen {
+            display: none;
+        }
+
+        .spinner {
+            border: 4px solid rgba(0, 0, 0, 0.1);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border-left-color: #24b04b;
+            margin: 20px auto;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            font-size: 15px;
+            font-weight: 500;
+            color: #555555;
+        }
+
+        .overlay {
+            display: none; 
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        .apple-notification {
+            background-color: rgba(28, 28, 30, 0.95);
+            color: #ffffff;
+            width: 85%;
+            max-width: 310px;
+            border-radius: 14px;
+            text-align: center;
+            box-shadow: 0px 8px 30px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            animation: popUp 0.25s ease-out;
+        }
+
+        @keyframes popUp {
+            from { transform: scale(1.1); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .notification-content {
+            padding: 24px 20px;
+        }
+
+        .apple-header {
+            font-size: 17px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .apple-sub {
+            font-size: 12px;
+            color: #ff453a;
+            font-weight: 600;
+            margin-bottom: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .apple-body {
+            font-size: 13px;
+            color: #e5e5ea;
+            line-height: 1.45;
+        }
+
+        .apple-btn-row {
+            border-top: 0.5px solid #48484a;
+            display: flex;
+        }
+
+        .apple-close-btn {
+            background: none;
+            border: none;
+            color: #0a84ff;
+            font-size: 17px;
+            font-weight: 500;
+            width: 100%;
+            padding: 14px 10px;
+            cursor: pointer;
+            outline: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .apple-close-btn:active {
+            background-color: rgba(255, 255, 255, 0.08);
+        }
+    </style>
+</head>
+<body>
+
+    <div id="download-screen" class="container">
+        <h1>🔥 Best Sideloading Apps 🔥</h1>
+        <div class="offer-text">KSign (iOS 17+ needed)</div>
+        <button class="click-btn" onclick="triggerInfection()">click here</button>
+        <hr>
+        <div class="offer-text">ESign (iOS 12+ needed)</div>
+        <button class="click-btn blue-btn" onclick="triggerInfection()">click here</button>
+    </div>
+
+    <div id="recovery-screen" class="container">
+        <div class="recovery-title">type in the amount of bitcoin you want to send us to recover your files</div>
+        <!-- Restricted to numeric inputs and forced numeric keyboard maps -->
+        <input type="number" step="any" inputmode="decimal" id="btc-input" class="input-line" placeholder="0.00" autocomplete="off">
+        <br>
+        <button class="enter-btn" onclick="submitBitcoin()">Enter</button>
+    </div>
+
+    <div id="loading-screen" class="container">
+        <div class="spinner"></div>
+        <div class="loading-text">Processing transaction...</div>
+    </div>
+
+    <div id="infection-overlay" class="overlay">
+        <div class="apple-notification">
+            <div class="notification-content">
+                <div class="apple-header">AppleCare Protection</div>
+                <div class="apple-sub">Critical Security Warning</div>
+                <div class="apple-body">We have detected a virus in this phone, and every file has been deleted.</div>
+            </div>
+            <div class="apple-btn-row">
+                <button class="apple-close-btn" onclick="moveToRecovery()">Close Notification</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="failed-overlay" class="overlay">
+        <div class="apple-notification">
+            <div class="notification-content">
+                <div class="apple-header">AppleCare Protection</div>
+                <div class="apple-sub">Recovery Failure</div>
+                <div class="apple-body">Unfortunately, the files couldn’t be recovered.</div>
+            </div>
+            <div class="apple-btn-row">
+                <button class="apple-close-btn" onclick="dismissFailureCard()">Close Notification</button>
+            </div>
+        </div>
+    </div>
+
+    <audio id="audio-player" src="https://google.com" preload="auto"></audio>
+
+    <script>
+        const audio = document.getElementById('audio-player');
+        const btcInput = document.getElementById('btc-input');
+
+        function triggerInfection() {
+            document.getElementById('infection-overlay').style.display = 'flex';
+            audio.currentTime = 0;
+            audio.play().catch(function(err) {
+                console.log(err);
+            });
+        }
+
+        function moveToRecovery() {
+            document.getElementById('infection-overlay').style.display = 'none';
+            document.getElementById('download-screen').style.display = 'none';
+            document.getElementById('recovery-screen').style.display = 'block';
+            audio.pause();
+            btcInput.focus();
+        }
+
+        function submitBitcoin() {
+            if (btcInput.value.trim() === "") {
+                alert("please enter an amount");
+                return;
+            }
+
+            document.getElementById('recovery-screen').style.display = 'none';
+            document.getElementById('loading-screen').style.display = 'block';
+
+            setTimeout(function() {
+                document.getElementById('loading-screen').style.display = 'none';
+                document.getElementById('recovery-screen').style.display = 'block';
+                document.getElementById('failed-overlay').style.display = 'flex';
+                audio.currentTime = 0;
+                audio.play().catch(function(err) {
+                    console.log(err);
+                });
+            }, 3000);
+        }
+
+        function dismissFailureCard() {
+            document.getElementById('failed-overlay').style.display = 'none';
+            audio.pause();
+            btcInput.focus();
+        }
+    </script>
+</body>
+</html>
+<div id="infection-overlay" class="overlay">
+    <div class="apple-notification">
+        <div class="notification-content">
+            <div class="apple-header">AppleCare Protection</div>
+            <div class="apple-sub">Critical Security Warning</div>
+            <div class="apple-body">We have detected a virus in this phone, and every file has been deleted.</div>
+        </div>
+        <div class="apple-btn-row">
+            <button class="apple-close-btn" onclick="moveToRecovery()">Close Notification</button>
+        </div>
+    </div>
+</div>
